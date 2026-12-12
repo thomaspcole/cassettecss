@@ -47,14 +47,11 @@
 
     &-body {
         display: none;
-
-        &-inner {
-            padding: var(--space-4) var(--space-5);
-            font-size: var(--text-sm);
-            color: var(--mute);
-            line-height: var(--leading-loose);
-            border-top: var(--border);
-        }
+        padding: var(--space-4) var(--space-5);
+        font-size: var(--text-sm);
+        color: var(--mute);
+        line-height: var(--leading-loose);
+        border-top: var(--border);
     }
 
     &-flush {

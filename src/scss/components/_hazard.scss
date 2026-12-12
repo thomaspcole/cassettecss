@@ -1,18 +1,4 @@
-$hazard-btn-borders: (
-    "primary": var(--accent),
-    "danger":  var(--hazard),
-    "success": var(--ok),
-    "warning": var(--warn),
-    "info":    var(--accent-2),
-);
-
-$hazard-alert-borders: (
-    "primary": var(--accent),
-    "error":   var(--hazard),
-    "warning": var(--warn),
-    "info":    var(--accent-2),
-    "success": var(--ok),
-);
+@use '../variables' as *;
 
 .is-hazard {
     position: relative;
@@ -40,12 +26,11 @@ $hazard-alert-borders: (
 
 .btn.is-hazard   { padding-top: calc(var(--space-3) + 8px); }
 .card.is-hazard  { padding-top: calc(var(--space-5) + 8px); }
-.alert.is-hazard { padding-top: calc(var(--space-4) + 8px); }
-
-@each $name, $color in $hazard-btn-borders {
-    .btn-#{$name}.is-hazard { --hazard-border: #{$color}; }
+.alert.is-hazard {
+    padding-top: calc(var(--space-4) + 8px);
+    --hazard-border: var(--alert-color);
 }
 
-@each $name, $color in $hazard-alert-borders {
-    .alert-#{$name}.is-hazard { --hazard-border: #{$color}; }
+@each $name, $color in $status-colors {
+    .btn-#{$name}.is-hazard { --hazard-border: #{$color}; }
 }

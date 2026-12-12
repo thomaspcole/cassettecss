@@ -1,3 +1,30 @@
+// ── Sass-side maps (compile time only, emit no CSS) ──────────────
+// Status colours shared by every component variant loop.
+$status-colors: (
+    "primary": var(--accent),
+    "success": var(--ok),
+    "warning": var(--warn),
+    "danger":  var(--hazard),
+    "info":    var(--accent-2),
+);
+
+// Single source for grid, container and layout breakpoints.
+$breakpoints: (
+    "sm": 576px,
+    "md": 768px,
+    "lg": 992px,
+    "xl": 1200px,
+    "xxl": 1400px,
+);
+
+$container-max-widths: (
+    "sm": 540px,
+    "md": 720px,
+    "lg": 960px,
+    "xl": 1140px,
+    "xxl": 1320px,
+);
+
 @mixin dark-tokens {
     --paper:      #111009;
     --bone:       #1c1a16;
@@ -23,7 +50,6 @@
     --paper: #faf8f1;
     --ink: #0c0c0b;
     --ink-2: #2a2823;
-    --rule: var(--ink);
     --mute: #8a857a;
     --on-accent: #ffffff;
 
@@ -87,18 +113,23 @@
     --space-9: 96px;
     --space-10: 128px;
 
-    /* ── Breakpoints ── */
-    --bp-sm: 576px;
-    --bp-md: 768px;
-    --bp-lg: 992px;
-    --bp-xl: 1200px;
-    --bp-xxl: 1400px;
-
     /* ── Layout ── */
     --container-padding: var(--space-5);
     --section-pad-y: var(--space-4);
     --navbar-h: 54px;
     --sidenav-w: 180px;
+
+    /* ── Transitions ── */
+    --ease: cubic-bezier(0.2, 0, 0, 1);
+    --duration-fast: 100ms;
+    --duration-base: 180ms;
+}
+
+// Tokens derived from --ink are re-declared wherever a theme is set, so a
+// [data-theme] on a subtree recomputes them instead of inheriting :root's.
+:root,
+[data-theme] {
+    --rule: var(--ink);
 
     /* ── Borders ── */
     --border: var(--line) solid var(--rule);
@@ -106,13 +137,6 @@
     /* ── Shadows ── */
     --shadow-md: 4px 4px 0 var(--ink);
     --shadow-lg: 8px 8px 0 var(--ink);
-
-    /* ── Transitions ── */
-    --ease: cubic-bezier(0.2, 0, 0, 1);
-    --duration-fast: 100ms;
-    --duration-base: 180ms;
-
-    color-scheme: light;
 }
 
 [data-theme="dark"] {

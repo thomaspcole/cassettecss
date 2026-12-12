@@ -1,11 +1,7 @@
-$range-variants: (
-    "primary":  var(--accent),
-    "success":  var(--ok),
-    "warning":  var(--warn),
-    "danger":   var(--hazard),
-    "info":     var(--accent-2),
-    "disabled": var(--disabled),
-);
+@use 'sass:map';
+@use 'variables' as *;
+
+$range-variants: map.merge($status-colors, ("disabled": var(--disabled)));
 
 .field {
     display: flex;
@@ -47,7 +43,8 @@ $range-variants: (
 /* ── Inputs ──────────────────────────────────────────────────── */
 input,
 select,
-textarea {
+textarea,
+.custom-select-trigger {
     font-family: var(--mono);
     font-size: var(--text-sm);
     background: var(--sidebar-bg);
@@ -169,24 +166,14 @@ input[type="range"] {
     position: relative;
     width: 100%;
 
+    // Base field styles come from the input/select/textarea rule above
     &-trigger {
         display: flex;
         align-items: center;
         justify-content: space-between;
         gap: var(--space-3);
-        width: 100%;
-        font-family: var(--mono);
-        font-size: var(--text-sm);
-        background: var(--sidebar-bg);
-        border: var(--border);
-        color: var(--ink);
-        padding: var(--space-3) var(--space-4);
         cursor: pointer;
         text-align: left;
-        outline: none;
-        transition: border-color var(--duration-fast) var(--ease);
-
-        &:focus { border-color: var(--accent); }
     }
 
     &.open {
@@ -245,50 +232,8 @@ input[type="range"] {
     }
 }
 
-/* ── Checkbox ────────────────────────────────────────────────── */
-input[type="checkbox"] {
-    appearance: none;
-    -webkit-appearance: none;
-    width: 16px;
-    height: 16px;
-    min-width: 16px;
-    padding: 0;
-    background: var(--paper);
-    border: var(--line) solid var(--ink);
-    cursor: pointer;
-    position: relative;
-    transition:
-        background var(--duration-fast) var(--ease),
-        border-color var(--duration-fast) var(--ease);
-
-    &:checked {
-        background: var(--ink);
-
-        &::after {
-            content: "";
-            position: absolute;
-            left: 4px;
-            top: 1px;
-            width: 4px;
-            height: 8px;
-            border-right: var(--line) solid var(--paper);
-            border-bottom: var(--line) solid var(--paper);
-            transform: rotate(45deg);
-        }
-    }
-
-    &:focus-visible { border-color: var(--accent); }
-
-    &:disabled {
-        border-color: var(--disabled);
-        background: var(--sidebar-bg);
-        cursor: not-allowed;
-
-        &:checked { background: var(--disabled); }
-    }
-}
-
-/* ── Radio ───────────────────────────────────────────────────── */
+/* ── Checkbox + Radio ────────────────────────────────────────── */
+input[type="checkbox"],
 input[type="radio"] {
     appearance: none;
     -webkit-appearance: none;
@@ -304,20 +249,8 @@ input[type="radio"] {
         background var(--duration-fast) var(--ease),
         border-color var(--duration-fast) var(--ease);
 
-    &:checked {
-        background: var(--ink);
-
-        &::after {
-            content: "";
-            position: absolute;
-            left: 50%;
-            top: 50%;
-            transform: translate(-50%, -50%);
-            width: 6px;
-            height: 6px;
-            background: var(--paper);
-        }
-    }
+    &:checked { background: var(--ink); }
+    &:checked::after { content: ""; position: absolute; }
 
     &:focus-visible { border-color: var(--accent); }
 
@@ -327,5 +260,34 @@ input[type="radio"] {
         cursor: not-allowed;
 
         &:checked { background: var(--disabled); }
+    }
+}
+
+// Tick
+input[type="checkbox"] {
+    &:checked {
+        &::after {
+            left: 4px;
+            top: 1px;
+            width: 4px;
+            height: 8px;
+            border-right: var(--line) solid var(--paper);
+            border-bottom: var(--line) solid var(--paper);
+            transform: rotate(45deg);
+        }
+    }
+}
+
+// Dot
+input[type="radio"] {
+    &:checked {
+        &::after {
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            width: 6px;
+            height: 6px;
+            background: var(--paper);
+        }
     }
 }

@@ -1,10 +1,4 @@
-$toast-variants: (
-    "primary": var(--accent),
-    "success": var(--ok),
-    "warning": var(--warn),
-    "danger":  var(--hazard),
-    "info":    var(--accent-2),
-);
+@use '../variables' as *;
 
 .toast-container {
     position: fixed;
@@ -58,6 +52,6 @@ $toast-variants: (
     }
 }
 
-@each $name, $color in $toast-variants {
+@each $name, $color in $status-colors {
     .toast-#{$name} { --toast-color: #{$color}; }
 }

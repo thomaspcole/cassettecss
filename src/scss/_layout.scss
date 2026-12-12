@@ -1,3 +1,7 @@
+@use 'sass:list';
+@use 'sass:map';
+@use 'variables' as *;
+
 /* ── Containers ──────────────────────────────────────────────── */
 .container,
 .container-fluid,
@@ -13,20 +17,13 @@
     padding-left: var(--container-padding);
 }
 
-@media (min-width: 576px) {
-    .container, .container-sm { max-width: 540px; }
-}
-@media (min-width: 768px) {
-    .container, .container-sm, .container-md { max-width: 720px; }
-}
-@media (min-width: 992px) {
-    .container, .container-sm, .container-md, .container-lg { max-width: 960px; }
-}
-@media (min-width: 1200px) {
-    .container, .container-sm, .container-md, .container-lg, .container-xl { max-width: 1140px; }
-}
-@media (min-width: 1400px) {
-    .container, .container-sm, .container-md, .container-lg, .container-xl, .container-xxl { max-width: 1320px; }
+// .container-{bp} is fluid below {bp}, then steps up like .container
+$_sized: ".container";
+@each $name, $bp in $breakpoints {
+    $_sized: list.append($_sized, ".container-#{$name}", $separator: comma);
+    @media (min-width: $bp) {
+        #{$_sized} { max-width: map.get($container-max-widths, $name); }
+    }
 }
 
 .section {
@@ -84,7 +81,7 @@ main > .section:first-child {
     }
 }
 
-@media (max-width: 991.98px) {
+@media (max-width: #{map.get($breakpoints, "lg") - 0.02px}) {
     .page-layout { grid-template-columns: 1fr; }
     .sidenav { display: none; }
 }

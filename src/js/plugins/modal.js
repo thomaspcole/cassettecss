@@ -1,59 +1,50 @@
-import { $$, on, off } from '../util.js'
+import { $$, Component } from '../util.js'
 
-export class Modal {
+export class Modal extends Component {
+  static key = '_fwModal'
+  static selector = '[data-fw-component="modal"]'
   static defaults = { keyboard: true }
 
-  constructor(element, options = {}) {
-    this.el = element
+  constructor(el, options = {}) {
+    super(el)
     this.options = { ...Modal.defaults, ...options }
     this._isOpen = false
-    this._escHandler = null
-    this._init()
-    element._fwModal = this
-  }
 
-  _init() {
-    const id = this.el.id
-    if (id) {
-      $$(`[data-fw-toggle="modal"][data-fw-target="#${id}"]`).forEach(trigger => {
-        on(trigger, 'click', () => this.show())
-      })
-    }
-    $$('[data-fw-dismiss="modal"]', this.el).forEach(btn => {
-      on(btn, 'click', () => this.hide())
+    this.bindTriggers('modal', () => this.show())
+    $$('[data-fw-dismiss="modal"]', el).forEach(btn => {
+      this.listen(btn, 'click', () => this.hide())
     })
-    on(this.el, 'click', (e) => {
-      if (e.target === this.el) this.hide()
+    // Click on the backdrop itself (not the dialog) closes
+    this.listen(el, 'click', (e) => {
+      if (e.target === el) this.hide()
     })
   }
 
   show() {
-    this.el.style.display = 'flex'
+    if (this._isOpen) return
     this._isOpen = true
+    this.el.style.display = 'flex'
     document.body.style.overflow = 'hidden'
-    this.el.dispatchEvent(new CustomEvent('fw:modal:show'))
     if (this.options.keyboard) {
-      this._escHandler = (e) => { if (e.key === 'Escape') this.hide() }
-      on(document, 'keydown', this._escHandler)
+      this._openAc = new AbortController()
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') this.hide()
+      }, { signal: this._openAc.signal })
     }
+    this.emit('modal:show')
   }
 
   hide() {
-    this.el.style.display = 'none'
+    if (!this._isOpen) return
     this._isOpen = false
+    this.el.style.display = 'none'
     document.body.style.overflow = ''
-    this.el.dispatchEvent(new CustomEvent('fw:modal:hide'))
-    if (this._escHandler) {
-      off(document, 'keydown', this._escHandler)
-      this._escHandler = null
-    }
+    this._openAc?.abort()
+    this.emit('modal:hide')
   }
 
-  static init(selector = '[data-fw-component="modal"]') {
-    $$(selector).forEach(el => new Modal(el))
-  }
-
-  static getInstance(el) {
-    return el._fwModal ?? null
+  destroy() {
+    this.hide()
+    super.destroy()
   }
 }

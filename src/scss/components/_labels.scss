@@ -1,10 +1,8 @@
-$label-variants: (
-    "accent":   var(--accent),
-    "danger":   var(--hazard),
-    "success":  var(--ok),
-    "warning":  var(--warn),
-    "info":     var(--accent-2),
-);
+@use 'sass:map';
+@use '../variables' as *;
+
+// Labels call "primary" "accent"
+$label-variants: map.merge(("accent": var(--accent)), map.remove($status-colors, "primary"));
 
 .label {
     display: inline-block;
