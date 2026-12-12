@@ -1,3 +1,5 @@
+@use 'sass:math';
+
 .placeholder {
     display: inline-block;
     min-height: 1em;
@@ -11,6 +13,13 @@
     &-sm  { min-height: 12px; }
     &-lg  { min-height: 20px; }
     &-xl  { min-height: 28px; }
+}
+
+// Size with the grid's column classes, Bootstrap-style: .placeholder.col-6
+// is half the container's width. The .col-* classes on their own only set
+// grid-column, which does nothing outside a .row.
+@for $i from 1 through 12 {
+    .placeholder.col-#{$i} { width: math.percentage(math.div($i, 12)); }
 }
 
 .placeholder-glow .placeholder {

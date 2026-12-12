@@ -346,13 +346,13 @@ Sizes: `.btn-close-sm` (20px), default (28px), `.btn-close-lg` (36px).
 
 ## Placeholder
 
-Skeleton blocks for loading states. Give each block a width.
+Skeleton blocks for loading states. Size them with the column classes: `.col-6` is half the width of the container, `.col-12` the full width.
 
 ```html
 <div class="card placeholder-glow">
-  <span class="placeholder placeholder-lg" style="display: block; width: 50%"></span>
-  <span class="placeholder" style="display: block; width: 100%"></span>
-  <span class="placeholder" style="display: block; width: 75%"></span>
+  <span class="placeholder col-6 placeholder-lg" style="display: block"></span>
+  <span class="placeholder col-12" style="display: block"></span>
+  <span class="placeholder col-9" style="display: block"></span>
 </div>
 ```
 
