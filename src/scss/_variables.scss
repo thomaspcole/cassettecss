@@ -25,22 +25,24 @@ $container-max-widths: (
     "xxl": 1320px,
 );
 
+// Dark palette: espresso / tape-oxide browns with cream ink.
 @mixin dark-tokens {
-    --paper:      #111009;
-    --bone:       #1c1a16;
-    --ink:        #ede8db;
-    --ink-2:      #c8c2b4;
-    --mute:       #7a7570;
-    --warn-bg:    #1f1708;
-    --sidebar-bg: #201e1a;
-    --cell-bg:    #2a2824;
-    --disabled:   #4a4742;
-    --accent-2:   #4d9ef5;
-    --ok:         #5caa3e;
-    --warn:       #cc9e20;
-    --surface-inverse: #0c0c0b;
-    --text-inverse: #ede8db;
-    --select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M0 0h10L5 6z' fill='%23ede8db'/%3E%3C/svg%3E");
+    --paper:      #211912;
+    --bone:       #2b2119;
+    --ink:        #f2e8d8;
+    --ink-2:      #d6c8b4;
+    --mute:       #a39282;
+    --warn-bg:    #3a2a12;
+    --sidebar-bg: #33281f;
+    --cell-bg:    #43352a;
+    --disabled:   #6b5c4e;
+    --accent-2:   #5aa8ff;
+    --ok:         #6cbf4b;
+    --warn:       #d9a92a;
+    --hazard:     #ff4d4d;
+    --surface-inverse: #130d09;
+    --text-inverse: #f2e8d8;
+    --select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M0 0h10L5 6z' fill='%23f2e8d8'/%3E%3C/svg%3E");
     color-scheme: dark;
 }
 

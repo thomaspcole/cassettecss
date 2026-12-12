@@ -17,28 +17,28 @@ Every colour, size and timing is a CSS custom property on `:root`. To restyle, o
 
 | Token | Light | Dark | Role |
 |---|---|---|---|
-| `--paper` | `#faf8f1` | `#111009` | Page background |
-| `--bone` | `#f1ede2` | `#1c1a16` | Cards, raised surfaces |
-| `--sidebar-bg` | `#ebe6d8` | `#201e1a` | Inputs, hover fills, footers |
-| `--cell-bg` | `#d6d0c0` | `#2a2824` | Placeholders |
-| `--ink` | `#0c0c0b` | `#ede8db` | Text, borders, shadows |
-| `--ink-2` | `#2a2823` | `#c8c2b4` | Secondary ink |
-| `--mute` | `#8a857a` | `#7a7570` | Body copy, captions |
-| `--disabled` | `#aaa6a0` | `#4a4742` | Disabled controls |
+| `--paper` | `#faf8f1` | `#211912` | Page background |
+| `--bone` | `#f1ede2` | `#2b2119` | Cards, raised surfaces |
+| `--sidebar-bg` | `#ebe6d8` | `#33281f` | Inputs, hover fills, footers |
+| `--cell-bg` | `#d6d0c0` | `#43352a` | Placeholders |
+| `--ink` | `#0c0c0b` | `#f2e8d8` | Text, borders, shadows |
+| `--ink-2` | `#2a2823` | `#d6c8b4` | Secondary ink |
+| `--mute` | `#8a857a` | `#a39282` | Body copy, captions |
+| `--disabled` | `#aaa6a0` | `#6b5c4e` | Disabled controls |
 | `--accent` | `#ff4a17` | — | The orange. Primary actions, links |
 | `--on-accent` | `#ffffff` | — | Text on filled colour |
-| `--surface-inverse` / `--text-inverse` | `#0c0c0b` / `#ffffff` | `#0c0c0b` / `#ede8db` | Always-dark surfaces (table header, open accordion) |
+| `--surface-inverse` / `--text-inverse` | `#0c0c0b` / `#ffffff` | `#130d09` / `#f2e8d8` | Always-dark surfaces (table header, open accordion) |
 
 ### Status
 
 | Token | Light | Dark | Variant names |
 |---|---|---|---|
 | `--accent` | `#ff4a17` | — | `primary` (`accent` on labels and spinners) |
-| `--ok` | `#4b8a3a` | `#5caa3e` | `success` |
-| `--warn` | `#b88a1a` | `#cc9e20` | `warning` |
-| `--hazard` | `#e5151b` | — | `danger` (`error` on alerts) |
-| `--accent-2` | `#1f6feb` | `#4d9ef5` | `info` |
-| `--warn-bg` | `#fff5d6` | `#1f1708` | `<mark>` highlight |
+| `--ok` | `#4b8a3a` | `#6cbf4b` | `success` |
+| `--warn` | `#b88a1a` | `#d9a92a` | `warning` |
+| `--hazard` | `#e5151b` | `#ff4d4d` | `danger` (`error` on alerts) |
+| `--accent-2` | `#1f6feb` | `#5aa8ff` | `info` |
+| `--warn-bg` | `#fff5d6` | `#3a2a12` | `<mark>` highlight |
 
 ### Shape and type
 
