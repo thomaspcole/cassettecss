@@ -109,7 +109,3 @@ Plus forms, a 12-column grid, containers and typography.
 ---
 
 Saw [Disk Cutter](https://antimatter-studios.github.io/diskcutter/) on Reddit and immediately wanted it as a CSS theme. CassetteCSS is the result. Built with [Vite](https://vite.dev/) and [Sass](https://sass-lang.com/), released under the MIT licence.
-
-<div align="center">
-  <sub>Built with <a href="https://claude.ai/code">Claude Code</a> · Sonnet 4.6</sub>
-</div>
