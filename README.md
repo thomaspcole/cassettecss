@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/assets/cassette.svg" width="340" alt="A brutalist cassette tape with spinning reels" />
+<img src="src/logos/cassettecss-mark.svg" width="96" height="96" alt="CassetteCSS" />
 
 <h1>cassette<strong>css</strong></h1>
 
