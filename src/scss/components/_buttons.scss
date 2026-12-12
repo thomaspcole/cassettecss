@@ -1,12 +1,9 @@
-@use 'sass:list';
+@use 'sass:map';
+@use '../variables' as *;
 
-// (text-color, hover-bg, hover-text)
-$btn-variants: (
-    "danger":  (var(--hazard),   var(--hazard),   var(--on-accent)),
-    "success": (var(--ok),       var(--ok),        var(--on-accent)),
-    "warning": (var(--warn),     var(--warn),      var(--on-accent)),
-    "info":    (var(--accent-2), var(--accent-2),  var(--on-accent)),
-);
+// Outline variants: coloured text, fill with the same colour on hover.
+// .btn-primary is filled by default, so it's handled separately.
+$btn-variants: map.remove($status-colors, "primary");
 
 .btn {
     display: inline-flex;
@@ -45,18 +42,16 @@ $btn-variants: (
     &:hover {
         background: var(--paper);
         color: var(--accent);
-        box-shadow: 6px 6px 0 var(--ink);
     }
 }
 
-@each $name, $values in $btn-variants {
+@each $name, $color in $btn-variants {
     .btn-#{$name} {
-        color: list.nth($values, 1);
+        color: $color;
 
         &:hover {
-            background: list.nth($values, 2);
-            color: list.nth($values, 3);
-            box-shadow: 6px 6px 0 var(--ink);
+            background: $color;
+            color: var(--on-accent);
         }
     }
 }
@@ -71,19 +66,16 @@ $btn-variants: (
         box-shadow: none;
     }
 
+    // Variants keep their own hover colours; lift/shadow stay off via the rule above
     &.btn-primary:hover {
         background: var(--paper);
         color: var(--accent);
-        transform: none;
-        box-shadow: none;
     }
 
-    @each $name, $values in $btn-variants {
+    @each $name, $color in $btn-variants {
         &.btn-#{$name}:hover {
-            background: list.nth($values, 2);
-            color: list.nth($values, 3);
-            transform: none;
-            box-shadow: none;
+            background: $color;
+            color: var(--on-accent);
         }
     }
 }

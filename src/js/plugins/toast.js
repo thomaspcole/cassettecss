@@ -1,51 +1,44 @@
-import { $$, on } from '../util.js'
+import { Component } from '../util.js'
 
-export class Toast {
+export class Toast extends Component {
+  static key = '_fwToast'
+  static selector = '[data-fw-component="toast"]'
   static defaults = { duration: 4000 }
 
-  constructor(element, options = {}) {
-    this.el = element
-    this.options = { ...Toast.defaults, ...options }
+  constructor(el, options = {}) {
+    super(el)
+    const { fwDuration } = el.dataset
+    this.options = {
+      ...Toast.defaults,
+      ...(fwDuration !== undefined && { duration: Number(fwDuration) }),
+      ...options,
+    }
     this._timer = null
-    this._init()
-    element._fwToast = this
-  }
 
-  _init() {
-    const dismiss = this.el.querySelector('[data-fw-dismiss="toast"]')
-    if (dismiss) on(dismiss, 'click', () => this.hide())
+    this.bindTriggers('toast', () => this.show())
+    const dismiss = el.querySelector('[data-fw-dismiss="toast"]')
+    if (dismiss) this.listen(dismiss, 'click', () => this.hide())
   }
 
   show() {
+    // Re-showing restarts the countdown instead of stacking timers
+    clearTimeout(this._timer)
     this.el.style.display = 'flex'
-    this.el.dispatchEvent(new CustomEvent('fw:toast:show'))
     if (this.options.duration > 0) {
       this._timer = setTimeout(() => this.hide(), this.options.duration)
     }
+    this.emit('toast:show')
   }
 
   hide() {
-    this.el.style.display = 'none'
-    this.el.dispatchEvent(new CustomEvent('fw:toast:hide'))
     clearTimeout(this._timer)
     this._timer = null
+    this.el.style.display = 'none'
+    this.emit('toast:hide')
   }
 
-  static init(selector = '[data-fw-component="toast"]') {
-    $$(selector).forEach(el => {
-      const instance = new Toast(el, {
-        duration: el.dataset.fwDuration ? Number(el.dataset.fwDuration) : 4000,
-      })
-      const id = el.id
-      if (id) {
-        $$(`[data-fw-toggle="toast"][data-fw-target="#${id}"]`).forEach(trigger => {
-          on(trigger, 'click', () => instance.show())
-        })
-      }
-    })
-  }
-
-  static getInstance(el) {
-    return el._fwToast ?? null
+  destroy() {
+    clearTimeout(this._timer)
+    super.destroy()
   }
 }

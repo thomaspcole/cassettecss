@@ -1,36 +1,25 @@
-import { $$, on } from '../util.js'
+import { $$, Component } from '../util.js'
 
-export class Accordion {
-  constructor(element, options = {}) {
-    this.el = element
-    this.btn = element.querySelector('.accordion-btn')
-    this.body = element.querySelector('.accordion-body')
-    this.chevron = element.querySelector('.accordion-chevron')
-    this._isOpen = element.dataset.fwOpen === 'true'
-    this._init()
-    element._fwAccordion = this
-  }
+export class Accordion extends Component {
+  static key = '_fwAccordion'
+  static selector = '[data-fw-component="accordion"]'
 
-  _init() {
+  constructor(el) {
+    super(el)
+    this.btn = el.querySelector('.accordion-btn')
+    this.body = el.querySelector('.accordion-body')
+    this.chevron = el.querySelector('.accordion-chevron')
+    this._isOpen = false
     if (!this.btn || !this.body) return
 
-    // Move body content into an inner div — padding/border live there so they
-    // collapse inside the CSS grid row instead of leaking out as a visible bar
-    const inner = document.createElement('div')
-    inner.className = 'accordion-body-inner'
-    while (this.body.firstChild) inner.appendChild(this.body.firstChild)
-    this.body.appendChild(inner)
+    this._set(el.dataset.fwOpen === 'true')
+    this.listen(this.btn, 'click', () => this.toggle())
+  }
 
-    if (this._isOpen) {
-      // Apply open state without triggering the transition on load
-      this.body.style.transition = 'none'
-      this.el.classList.add('is-open')
-      this.btn.classList.add('is-open')
-      this.chevron?.classList.add('is-open')
-      requestAnimationFrame(() => { this.body.style.transition = '' })
-    }
-
-    on(this.btn, 'click', () => this.toggle())
+  _set(open) {
+    this._isOpen = open
+    for (const node of [this.el, this.btn, this.chevron]) node?.classList.toggle('is-open', open)
+    this.btn.setAttribute('aria-expanded', String(open))
   }
 
   toggle() {
@@ -38,33 +27,22 @@ export class Accordion {
   }
 
   open() {
-    this._isOpen = true
-    this.el.classList.add('is-open')
-    this.btn.classList.add('is-open')
-    this.chevron?.classList.add('is-open')
+    if (this._isOpen) return
+    this._set(true)
 
+    // Inside a [data-fw-accordion] group only one item stays open
     const group = this.el.closest('[data-fw-accordion]')
     if (group) {
-      $$('[data-fw-component="accordion"]', group).forEach(item => {
-        if (item !== this.el && item._fwAccordion) item._fwAccordion.close()
+      $$(Accordion.selector, group).forEach(item => {
+        if (item !== this.el) Accordion.getInstance(item)?.close()
       })
     }
-    this.el.dispatchEvent(new CustomEvent('fw:accordion:open'))
+    this.emit('accordion:open')
   }
 
   close() {
-    this._isOpen = false
-    this.el.classList.remove('is-open')
-    this.btn.classList.remove('is-open')
-    this.chevron?.classList.remove('is-open')
-    this.el.dispatchEvent(new CustomEvent('fw:accordion:close'))
-  }
-
-  static init(selector = '[data-fw-component="accordion"]') {
-    $$(selector).forEach(el => new Accordion(el))
-  }
-
-  static getInstance(el) {
-    return el._fwAccordion ?? null
+    if (!this._isOpen) return
+    this._set(false)
+    this.emit('accordion:close')
   }
 }

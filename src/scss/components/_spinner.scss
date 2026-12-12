@@ -4,6 +4,15 @@
 // The logo spool — shared by the default reel + reel-to-reel deck.
 $reel: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill-rule='evenodd' d='M50 4a46 46 0 1 0 0 92 46 46 0 1 0 0-92zm0 9a37 37 0 1 1 0 74 37 37 0 1 1 0-74z'/%3E%3Cpath fill-rule='evenodd' d='M50 39a11 11 0 1 0 0 22 11 11 0 1 0 0-22zm0 6a5 5 0 1 1 0 10 5 5 0 1 1 0-10z'/%3E%3Crect x='45.5' y='13' width='9' height='28' transform='rotate(0 50 50)'/%3E%3Crect x='45.5' y='13' width='9' height='28' transform='rotate(120 50 50)'/%3E%3Crect x='45.5' y='13' width='9' height='28' transform='rotate(240 50 50)'/%3E%3C/svg%3E";
 
+@use 'sass:map';
+@use '../variables' as *;
+
+// Spinners call "primary" "accent", plus an inverse for dark surfaces
+$spinner-variants: map.merge(
+    map.merge(("accent": var(--accent)), map.remove($status-colors, "primary")),
+    ("invert": var(--text-inverse))
+);
+
 .spinner {
     --spinner-size: 24px;
     --spinner-color: var(--ink);
@@ -19,12 +28,9 @@ $reel: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 
     &-sm { --spinner-size: 16px; }
     &-lg { --spinner-size: 40px; }
 
-    &-accent  { --spinner-color: var(--accent); }
-    &-success { --spinner-color: var(--ok); }
-    &-warning { --spinner-color: var(--warn); }
-    &-danger  { --spinner-color: var(--hazard); }
-    &-info    { --spinner-color: var(--accent-2); }
-    &-invert  { --spinner-color: var(--text-inverse); }
+    @each $name, $color in $spinner-variants {
+        &-#{$name} { --spinner-color: #{$color}; }
+    }
 
     // ── Style: VU-meter bars ────────────────────────────────────────
     // Tape-deck level meter — chunky bars stepping up and down.

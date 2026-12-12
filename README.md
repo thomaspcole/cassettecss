@@ -35,7 +35,7 @@ Saw [Disk Cutter](https://antimatter-studios.github.io/diskcutter/) on Reddit an
 - **Hard shadows** — offset box-shadows, no blurs, no border-radius
 - **Mono-first** — JetBrains Mono for UI chrome, Space Grotesk for display
 - **Dark mode** — manual toggle, opt-in only (no OS preference override)
-- **JS plugins** — Accordion, Dropdown, Modal, and CustomSelect with a consistent API
+- **JS plugins** — Accordion, Dropdown, Modal, Tabs, Toast, and CustomSelect with a consistent API
 - **SCSS architecture** — tokens, reset, layout, grid, and components as separate partials
 
 ## Components
@@ -50,8 +50,16 @@ Saw [Disk Cutter](https://antimatter-studios.github.io/diskcutter/) on Reddit an
 | Dropdown | `.dropdown` `.dropdown-split` | `Dropdown` |
 | Modal | `.modal` `.modal-sm` `.modal-lg` | `Modal` |
 | Custom Select | `select[data-fw-component="custom-select"]` | `CustomSelect` |
+| Tabs | `.tabs` `.tab-item` `.tab-panel` | `Tabs` |
+| Toast | `.toast` `.toast-container` | `Toast` |
 | Table | `.table` `.table-wrap` | — |
 | Progress | `.progress` `.is-striped` `.is-indeterminate` | — |
+| Spinner | `.spinner` `.spinner-bars` `.spinner-orbit` `.spinner-deck` | — |
+| Placeholder | `.placeholder` `.placeholder-glow` `.placeholder-wave` | — |
+| Breadcrumb | `.breadcrumb` `.breadcrumb-item` | — |
+| Pagination | `.pagination` `.page-item` `.page-link` | — |
+| List group | `.list-group` `.list-group-item` | — |
+| Close button | `.btn-close` | — |
 | Hazard | `.is-hazard` | — |
 
 ## Usage
@@ -87,21 +95,28 @@ Saw [Disk Cutter](https://antimatter-studios.github.io/diskcutter/) on Reddit an
 
 ## JS API
 
-All plugins share the same pattern:
+Every plugin auto-initialises on page load and shares the same static API:
 
 ```js
-// Auto-init on DOMContentLoaded (happens automatically)
-CustomSelect.init()
+// Pick up new markup (safe to call again; existing instances are reused)
+CassetteCSS.Modal.init()
 
-// Get an instance
-const select = CassetteCSS.CustomSelect.getInstance(el)
-select.getValue()
-select.setValue('staging')
-select.open()
-select.destroy()
+// Get an instance, then tear it down (removes all listeners)
+const modal = CassetteCSS.Modal.getInstance(el)
+modal.destroy()
+```
 
-// Events
-el.addEventListener('fw:select:change', e => {
+| Plugin | Methods | Events (bubble, prefixed `fw:`) |
+|---|---|---|
+| `Accordion` | `open()` `close()` `toggle()` | `accordion:open` `accordion:close` |
+| `Dropdown` | `show()` `hide()` | `dropdown:show` `dropdown:hide` |
+| `Modal` | `show()` `hide()` | `modal:show` `modal:hide` |
+| `Tabs` | `show('#panel-id')` | `tabs:show` |
+| `Toast` | `show()` `hide()` | `toast:show` `toast:hide` |
+| `CustomSelect` | `open()` `close()` `getValue()` `setValue(v)` | `select:open` `select:close` `select:change` |
+
+```js
+document.addEventListener('fw:select:change', e => {
   console.log(e.detail.value, e.detail.text)
 })
 ```
@@ -109,6 +124,7 @@ el.addEventListener('fw:select:change', e => {
 ## Development
 
 ```bash
+nix develop      # optional: Node 24 dev shell from flake.nix
 npm install
 npm run dev      # kitchen sink dev server
 npm run build    # compile to dist/

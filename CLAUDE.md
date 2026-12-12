@@ -2,7 +2,7 @@
 
 ## Project overview
 
-CassetteCSS is a brutalist UI framework with a cassette-tape aesthetic: warm paper tones, hard edges, no border-radius, and a single orange accent (`#ff4a17`). Built with Vite + Sass.
+CassetteCSS is a brutalist UI framework with a cassette-tape aesthetic: warm paper tones, hard edges, no border-radius, and a single orange accent (`#ff4a17`). Built with Vite 8 + Dart Sass. Node comes from `flake.nix` (`nix develop`) — prefix commands with `nix develop -c` if `node` isn't on PATH.
 
 ## Commands
 
@@ -22,10 +22,11 @@ Entry point: `src/scss/cassettecss.scss` — imports all partials via `@use`.
 
 ```
 src/scss/
-  _variables.scss      # all CSS custom properties + dark-mode mixin
+  _variables.scss      # CSS custom properties, dark-mode mixin, and Sass maps:
+                       #   $status-colors, $breakpoints, $container-max-widths
   _reset.scss
   _typography.scss
-  _layout.scss
+  _layout.scss         # containers generated from $breakpoints
   _grid.scss           # responsive 12-col grid via @for/@each loops
   _mixins.scss         # flush-grid() mixin shared by features + download
   _forms.scss          # inputs, custom-select, checkbox, radio, range
@@ -36,16 +37,11 @@ src/scss/
   _footer.scss
   _utilities.scss
   components/
-    _buttons.scss      # @use 'sass:list' for list.nth() — avoids deprecation
-    _cards.scss
-    _accordion.scss
-    _alerts.scss
-    _labels.scss
-    _progress.scss
-    _hazard.scss
-    _dropdown.scss
-    _table.scss
-    _modal.scss
+    _accordion.scss  _alerts.scss      _breadcrumb.scss  _buttons.scss
+    _cards.scss      _close-button.scss _dropdown.scss   _hazard.scss
+    _labels.scss     _list-group.scss  _modal.scss       _pagination.scss
+    _placeholder.scss _progress.scss   _spinner.scss     _table.scss
+    _tabs.scss       _toast.scss
 ```
 
 ### JavaScript
@@ -54,16 +50,21 @@ Entry: `src/js/cassettecss.js` — imports and inits all plugins.
 
 ```
 src/js/
-  cassettecss.js
-  util.js
+  cassettecss.js       # inits every plugin (or immediately if DOM already loaded)
+  util.js              # $$() + Component base class
   plugins/
-    accordion.js
-    dropdown.js
-    modal.js
-    custom-select.js
+    accordion.js  custom-select.js  dropdown.js
+    modal.js      tabs.js           toast.js
 ```
 
-All plugins share a consistent API: `init()`, `getInstance(el)`, `open()`, `close()`, `destroy()`.
+Every plugin extends `Component` (in `util.js`), which provides:
+- `static init(selector)` — idempotent; reuses existing instances. `static getInstance(el)`.
+- `listen(target, type, fn)` — use instead of `addEventListener` so `destroy()` cleans up (AbortController).
+- `bindTriggers(type, fn)` — wires `[data-fw-toggle][data-fw-target="#id"]`.
+- `emit(name, detail)` — dispatches a bubbling `fw:<name>` CustomEvent.
+- Subclasses set `static key` (e.g. `'_fwModal'`) and `static selector`.
+
+Listeners that only live while open (outside-click, Escape) use a per-open `AbortController` aborted in `hide()`/`close()`. Open/close verbs: Accordion and CustomSelect use `open()/close()`; Modal, Dropdown and Toast use `show()/hide()`.
 
 ## Design tokens
 
@@ -81,14 +82,15 @@ Key tokens:
 - **No border-radius** anywhere — brutalist aesthetic
 - **Hard shadows** — `box-shadow: 4px 4px 0 var(--ink)` pattern, no blur
 - **BEM with SCSS nesting** — `.block { &-element { &:hover {} } }`
-- **`@each` maps** for variants (button colors, alert types, label colors, progress states)
+- **`@each` maps** for variants — derive from `$status-colors` in `_variables.scss` (via `map.remove`/`map.merge`) rather than declaring a new colour map
 - **`@for` loops** for grid column classes
-- **`@use 'sass:list'`** in any file calling `list.nth()` — global `nth()` is deprecated in Dart Sass 3.0
+- **Sass modules only** — `@use 'sass:map'` / `'sass:list'` for `map.get()`, `list.nth()` etc.; global functions are deprecated
 - Component partials use `@use '../mixins' as *` when they need shared mixins
 
 ## Dark mode
 
 - Default is always light — `color-scheme: light` on `html` in `_reset.scss`
+- Tokens derived from `--ink` (`--rule`, `--border`, `--shadow-*`) are declared on `:root, [data-theme]` so they recompute under a themed subtree
 - Toggle writes `data-theme="dark"` to `document.documentElement`
 - Anti-FOUC: inline `<script>` in `<head>` of `index.html` reads `localStorage` before first paint
 - Dark token overrides in `@mixin dark-tokens` in `_variables.scss`

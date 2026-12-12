@@ -16,12 +16,13 @@
     "prepublishOnly": "npm run build"
   },
   "devDependencies": {
-    "vite": "^5.0.0",
-    "sass": "^1.70.0"
+    "vite": "^8.4.2",
+    "sass": "^1.109.0"
   },
   "main": "dist/cassettecss.umd.js",
   "module": "dist/cassettecss.es.js",
   "style": "dist/cassettecss.css",
+  "engines": { "node": ">=20.19" },
   "files": ["dist"],
   "exports": {
     ".": {

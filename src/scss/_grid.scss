@@ -1,10 +1,4 @@
-$breakpoints: (
-    "sm": 576px,
-    "md": 768px,
-    "lg": 992px,
-    "xl": 1200px,
-    "xxl": 1400px,
-);
+@use 'variables' as *;
 
 .row {
     --gutter: var(--space-5);
@@ -26,12 +20,8 @@ $breakpoints: (
     .col-#{$i} { grid-column: span $i; }
 }
 
-[class*="col-sm-"],
-[class*="col-md-"],
-[class*="col-lg-"],
-[class*="col-xl-"],
-[class*="col-xxl-"] {
-    grid-column: span 12;
+@each $name, $bp in $breakpoints {
+    [class*="col-#{$name}-"] { grid-column: span 12; }
 }
 
 @each $name, $bp in $breakpoints {

@@ -1,10 +1,10 @@
-$alert-variants: (
-    "default": var(--ink),
-    "primary": var(--accent),
-    "warning": var(--warn),
-    "info":    var(--accent-2),
-    "success": var(--ok),
-    "error":   var(--hazard),
+@use 'sass:map';
+@use '../variables' as *;
+
+// Alerts call "danger" "error"
+$alert-variants: map.merge(
+    ("default": var(--ink)),
+    map.merge(map.remove($status-colors, "danger"), ("error": var(--hazard)))
 );
 
 .alert {
