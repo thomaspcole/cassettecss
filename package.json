@@ -1,8 +1,15 @@
 {
   "name": "cassettecss",
-  "version": "0.1.0",
+  "version": "1.1.0",
   "description": "A brutalist UI framework with a cassette-tape aesthetic — warm paper tones, hard edges, and orange accent.",
-  "keywords": ["css", "framework", "ui", "brutalist", "sass", "components"],
+  "keywords": [
+    "css",
+    "framework",
+    "ui",
+    "brutalist",
+    "sass",
+    "components"
+  ],
   "license": "MIT",
   "repository": {
     "type": "git",
@@ -22,8 +29,12 @@
   "main": "dist/cassettecss.umd.js",
   "module": "dist/cassettecss.es.js",
   "style": "dist/cassettecss.css",
-  "engines": { "node": ">=20.19" },
-  "files": ["dist"],
+  "engines": {
+    "node": ">=20.19"
+  },
+  "files": [
+    "dist"
+  ],
   "exports": {
     ".": {
       "import": "./dist/cassettecss.es.js",

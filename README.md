@@ -7,7 +7,7 @@
 **Warm paper. Hard edges. One orange.**<br />
 A brutalist UI kit that looks like it was printed on a tape J-card.
 
-<img src="https://img.shields.io/badge/version-1.0-ff4a17?style=flat-square" alt="v1.0" />
+<img src="https://img.shields.io/badge/version-1.1-ff4a17?style=flat-square" alt="v1.1" />
 <img src="https://img.shields.io/badge/css-7.6_kB_gzip-0c0c0b?style=flat-square" alt="7.6 kB gzipped CSS" />
 <img src="https://img.shields.io/badge/dependencies-0-0c0c0b?style=flat-square" alt="Zero dependencies" />
 <img src="https://img.shields.io/badge/license-MIT-0c0c0b?style=flat-square" alt="MIT" />

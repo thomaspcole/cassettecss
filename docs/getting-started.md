@@ -13,7 +13,7 @@ CassetteCSS is one stylesheet plus an optional script for the interactive compon
 <script type="module" src="https://cdn.jsdelivr.net/gh/thomaspcole/cassettecss@latest/dist/cassettecss.es.js"></script>
 ```
 
-In production, swap `@latest` for a release tag (for example `@v1.0`) so an update can't change your page underneath you.
+In production, swap `@latest` for a release tag (for example `@v1.1`) so an update can't change your page underneath you.
 
 Prefer a classic script? `dist/cassettecss.umd.js` sets a global `window.CassetteCSS`:
 
