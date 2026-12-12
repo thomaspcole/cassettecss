@@ -1,0 +1,471 @@
+<!doctype html>
+<!--
+    README showcase — poster-style "scenes" built only from CassetteCSS
+    components. Each .scene is screenshotted (light + dark) into docs/assets/.
+    Serve with `npm run dev` and open /showcase.html.
+-->
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>CassetteCSS — Showcase</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&display=swap"
+            rel="stylesheet"
+        />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200"
+            rel="stylesheet"
+        />
+        <link rel="stylesheet" href="./scss/cassettecss.scss" />
+        <style>
+            /* Scene scaffolding only — everything inside is framework classes */
+            body { background: var(--bone); }
+            .scene {
+                width: 1280px;
+                padding: 56px 64px;
+                background: var(--paper);
+                color: var(--ink);
+                position: relative;
+            }
+            .scene + .scene { margin-top: 48px; }
+            .scene-head {
+                display: flex;
+                align-items: baseline;
+                justify-content: space-between;
+                border-bottom: var(--border);
+                padding-bottom: var(--space-4);
+                margin-bottom: var(--space-6);
+            }
+            .scene-title { font-size: var(--text-3xl); }
+            .track {
+                font-family: var(--mono);
+                font-size: var(--text-xs);
+                letter-spacing: var(--tracking-widest);
+                text-transform: uppercase;
+                color: var(--mute);
+            }
+            .track b { color: var(--accent); }
+            .cols { display: grid; gap: var(--space-7); }
+            .cols-2 { grid-template-columns: 1fr 1fr; }
+            .cols-hero { grid-template-columns: 1.15fr 1fr; align-items: center; }
+            .field-label {
+                font-family: var(--mono);
+                font-size: var(--text-xs);
+                letter-spacing: var(--tracking-wide);
+                text-transform: uppercase;
+            }
+            .ms { font-size: 16px; line-height: 1; }
+
+            /* Hero */
+            .wordmark {
+                font-size: 120px;
+                line-height: 0.9;
+                letter-spacing: -0.06em;
+                margin: var(--space-5) 0 var(--space-5);
+            }
+            .wordmark span { color: var(--accent); }
+            .stats {
+                display: flex;
+                gap: var(--space-6);
+                margin-top: var(--space-7);
+                padding-top: var(--space-5);
+                border-top: var(--border);
+            }
+            .stat b {
+                display: block;
+                font-size: var(--text-3xl);
+                line-height: 1;
+                color: var(--ink);
+            }
+            .tape-window {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                padding: var(--space-5);
+                margin: var(--space-4) 0;
+                background: var(--surface-inverse);
+                color: var(--text-inverse);
+                border: var(--border);
+            }
+
+            /* Overlay scene: pin the backdrop inside the frame */
+            .stage { position: relative; height: 470px; overflow: hidden; border: var(--border); }
+            .stage .modal-backdrop { position: absolute; }
+
+            /* Lights-off scene: two themed halves */
+            .split { display: grid; grid-template-columns: 1fr 1fr; padding: 0; }
+            .split > div { padding: 56px 64px; background: var(--paper); color: var(--ink); }
+        </style>
+    </head>
+    <body>
+        <!-- ═══ HERO ════════════════════════════════════════════════════ -->
+        <section class="scene is-hazard" id="hero">
+            <div class="cols cols-hero">
+                <div>
+                    <span class="label label-accent">Side A · v1.0 · brutalist UI kit</span>
+                    <h1 class="wordmark">cassette<span>css</span></h1>
+                    <p class="lead" style="max-width: 30ch">
+                        Warm paper. Hard edges. One orange. A component library
+                        that looks like it was printed on a tape J-card.
+                    </p>
+                    <div class="flex-row" style="margin-top: var(--space-6)">
+                        <a class="btn btn-primary" href="#">
+                            <span class="material-symbols-outlined ms">play_arrow</span>
+                            Press play
+                        </a>
+                        <a class="btn" href="#">Track list</a>
+                    </div>
+                    <div class="stats">
+                        <span class="stat track"><b>18</b>components</span>
+                        <span class="stat track"><b>6</b>JS plugins</span>
+                        <span class="stat track"><b>0</b>dependencies</span>
+                        <span class="stat track"><b>0px</b>border-radius</span>
+                    </div>
+                </div>
+
+                <div class="card is-raised is-hazard" style="background: var(--paper)">
+                    <div style="display: flex; justify-content: space-between; align-items: center">
+                        <span class="track">Side A · <b>deploy.mix</b></span>
+                        <span class="label label-success">Recording</span>
+                    </div>
+                    <div class="tape-window">
+                        <div class="spinner spinner-deck spinner-invert" style="--spinner-size: 72px" role="status" aria-label="Loading">
+                            <span></span><span></span>
+                        </div>
+                    </div>
+                    <div class="stack-sm">
+                        <div class="meter-row">
+                            <span class="meter-name">build</span>
+                            <div class="progress progress-success" style="--progress-value: 100%"><div class="progress-fill"></div></div>
+                            <span class="meter-val">100%</span>
+                        </div>
+                        <div class="meter-row">
+                            <span class="meter-name">test</span>
+                            <div class="progress progress-primary is-striped" style="--progress-value: 72%"><div class="progress-fill"></div></div>
+                            <span class="meter-val">72%</span>
+                        </div>
+                        <div class="meter-row">
+                            <span class="meter-name">ship</span>
+                            <div class="progress" style="--progress-value: 8%"><div class="progress-fill"></div></div>
+                            <span class="meter-val">8%</span>
+                        </div>
+                    </div>
+                    <div class="flex-row" style="margin-top: var(--space-5)">
+                        <button class="btn btn-primary btn-static">
+                            <span class="spinner spinner-sm spinner-invert"></span>
+                            Deploying…
+                        </button>
+                        <button class="btn btn-static">Eject</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══ A1 BUTTONS ══════════════════════════════════════════════ -->
+        <section class="scene" id="buttons">
+            <div class="scene-head">
+                <h2 class="scene-title">Buttons &amp; labels</h2>
+                <span class="track">Side A · <b>Track 01</b></span>
+            </div>
+            <div class="stack" style="gap: var(--space-6)">
+                <div>
+                    <span class="step-number">Hard shadow · lifts on hover</span>
+                    <div class="flex-row">
+                        <button class="btn">Default</button>
+                        <button class="btn btn-primary">Primary</button>
+                        <button class="btn btn-danger">Danger</button>
+                        <button class="btn btn-success">Success</button>
+                        <button class="btn btn-warning">Warning</button>
+                        <button class="btn btn-info">Info</button>
+                    </div>
+                </div>
+                <div>
+                    <span class="step-number">Hazard stripe</span>
+                    <div class="flex-row" style="padding-top: var(--space-2)">
+                        <button class="btn btn-primary is-hazard">Launch</button>
+                        <button class="btn btn-danger is-hazard">Self-destruct</button>
+                        <button class="btn btn-static is-hazard">Override</button>
+                        <button class="btn btn-static btn-info">Static</button>
+                        <button class="btn btn-static btn-success">
+                            <span class="material-symbols-outlined ms">check</span> Saved
+                        </button>
+                    </div>
+                </div>
+                <div class="cols cols-2" style="gap: var(--space-6)">
+                    <div>
+                        <span class="step-number">Labels</span>
+                        <div class="flex-row">
+                            <span class="label">Idle</span>
+                            <span class="label label-accent">New</span>
+                            <span class="label label-success">Healthy</span>
+                            <span class="label label-warning">Degraded</span>
+                            <span class="label label-danger">Down</span>
+                            <span class="label label-info">Beta</span>
+                        </div>
+                    </div>
+                    <div>
+                        <span class="step-number">Pagination</span>
+                        <ul class="pagination">
+                            <li class="page-item is-disabled"><a class="page-link" href="#"><span class="material-symbols-outlined ms">chevron_left</span></a></li>
+                            <li class="page-item"><a class="page-link" href="#">1</a></li>
+                            <li class="page-item is-active"><a class="page-link" href="#">2</a></li>
+                            <li class="page-item"><a class="page-link" href="#">3</a></li>
+                            <li class="page-item is-disabled"><span class="page-link">…</span></li>
+                            <li class="page-item"><a class="page-link" href="#">12</a></li>
+                            <li class="page-item"><a class="page-link" href="#"><span class="material-symbols-outlined ms">chevron_right</span></a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══ A2 FORMS ════════════════════════════════════════════════ -->
+        <section class="scene" id="forms">
+            <div class="scene-head">
+                <h2 class="scene-title">Forms</h2>
+                <span class="track">Side A · <b>Track 02</b></span>
+            </div>
+            <div class="cols cols-2">
+                <div class="stack">
+                    <div class="field">
+                        <label class="field-label">Tape type</label>
+                        <select data-fw-component="custom-select" id="showcase-select">
+                            <option value="1">Type I — Normal</option>
+                            <option value="2" selected>Type II — Chrome</option>
+                            <option value="4">Type IV — Metal</option>
+                            <option value="x" disabled>Reel-to-reel (soon)</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label class="field-label">Mixtape title</label>
+                        <input type="text" value="Summer '87 — Side A" />
+                    </div>
+                    <div class="field">
+                        <label class="field-label">Liner notes</label>
+                        <textarea rows="3" placeholder="Track list, dedications, hiss…"></textarea>
+                    </div>
+                </div>
+                <div class="stack" style="gap: var(--space-5)">
+                    <div>
+                        <span class="step-number">Options</span>
+                        <div class="stack-sm">
+                            <label class="check-label"><input type="checkbox" checked /> Dolby noise reduction</label>
+                            <label class="check-label"><input type="checkbox" checked /> Auto-reverse</label>
+                            <label class="check-label"><input type="checkbox" disabled /> High-speed dubbing</label>
+                        </div>
+                    </div>
+                    <div>
+                        <span class="step-number">Length</span>
+                        <div class="flex-row" style="gap: var(--space-5)">
+                            <label class="check-label"><input type="radio" name="len" /> C60</label>
+                            <label class="check-label"><input type="radio" name="len" checked /> C90</label>
+                            <label class="check-label"><input type="radio" name="len" /> C120</label>
+                        </div>
+                    </div>
+                    <div>
+                        <span class="step-number">Levels</span>
+                        <div class="stack-sm">
+                            <div class="meter-row"><span class="meter-name">bass</span><input type="range" class="js-range range-primary" value="70" /></div>
+                            <div class="meter-row"><span class="meter-name">treble</span><input type="range" class="js-range" value="45" /></div>
+                            <div class="meter-row"><span class="meter-name">balance</span><input type="range" class="js-range range-info" value="50" /></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══ B1 DATA ═════════════════════════════════════════════════ -->
+        <section class="scene" id="data">
+            <div class="scene-head">
+                <h2 class="scene-title">Data</h2>
+                <span class="track">Side B · <b>Track 01</b></span>
+            </div>
+            <ol class="breadcrumb" style="margin-bottom: var(--space-5)">
+                <li class="breadcrumb-item"><a href="#">Studio</a></li>
+                <li class="breadcrumb-item"><a href="#">Services</a></li>
+                <li class="breadcrumb-item is-active">Status</li>
+            </ol>
+            <ul class="tabs" style="margin-bottom: var(--space-5)">
+                <li class="tab-item is-active"><a class="tab-link" href="#">Services</a></li>
+                <li class="tab-item"><a class="tab-link" href="#">Metrics</a></li>
+                <li class="tab-item"><a class="tab-link" href="#">Logs</a></li>
+                <li class="tab-item is-disabled"><a class="tab-link" href="#">Config</a></li>
+            </ul>
+            <div class="table-wrap">
+                <table class="table">
+                    <thead>
+                        <tr><th>Service</th><th>Region</th><th>Status</th><th style="width: 260px">Uptime</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="td-name">api-gateway</td><td>eu-west</td>
+                            <td><span class="label label-success">Healthy</span></td>
+                            <td><div class="table-progress"><div class="progress progress-success" style="--progress-value: 99.9%"><div class="progress-fill"></div></div><span class="table-progress-val">99.9%</span></div></td>
+                        </tr>
+                        <tr>
+                            <td class="td-name">tape-encoder</td><td>us-east</td>
+                            <td><span class="label label-warning">Degraded</span></td>
+                            <td><div class="table-progress"><div class="progress progress-warning" style="--progress-value: 78%"><div class="progress-fill"></div></div><span class="table-progress-val">78%</span></div></td>
+                        </tr>
+                        <tr>
+                            <td class="td-name">image-resize</td><td>ap-south</td>
+                            <td><span class="label label-danger">Down</span></td>
+                            <td><div class="table-progress"><div class="progress progress-danger" style="--progress-value: 12%"><div class="progress-fill"></div></div><span class="table-progress-val">12%</span></div></td>
+                        </tr>
+                        <tr>
+                            <td class="td-name">analytics</td><td>eu-west</td>
+                            <td><span class="label">Idle</span></td>
+                            <td><div class="table-progress"><div class="progress" style="--progress-value: 100%"><div class="progress-fill"></div></div><span class="table-progress-val">100%</span></div></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- ═══ B2 FEEDBACK ═════════════════════════════════════════════ -->
+        <section class="scene" id="feedback">
+            <div class="scene-head">
+                <h2 class="scene-title">Feedback</h2>
+                <span class="track">Side B · <b>Track 02</b></span>
+            </div>
+            <div class="cols cols-2">
+                <div class="stack">
+                    <div class="alert alert-primary">
+                        <span class="material-symbols-outlined alert-icon">campaign</span>
+                        <div><strong>New:</strong> dark mode ships in every component.</div>
+                    </div>
+                    <div class="alert alert-success">
+                        <span class="material-symbols-outlined alert-icon">check_circle</span>
+                        <div><strong>Mastered.</strong> 12 tracks normalised to −14 LUFS.</div>
+                    </div>
+                    <div class="alert alert-warning is-raised">
+                        <span class="material-symbols-outlined alert-icon">warning</span>
+                        <div><strong>Tape stretch</strong> detected near the end of side B.</div>
+                    </div>
+                    <div class="alert alert-error is-hazard" style="margin-top: var(--space-2)">
+                        <span class="material-symbols-outlined alert-icon">report</span>
+                        <div><strong>Tape jam.</strong> Do not press eject while rewinding.</div>
+                    </div>
+                </div>
+                <div class="stack" style="gap: var(--space-5)">
+                    <div class="toast toast-success" style="max-width: none">
+                        <span class="material-symbols-outlined toast-icon">check_circle</span>
+                        <div class="toast-body"><span class="toast-title">Dubbed</span>Side A copied to 3 blank tapes.</div>
+                        <button class="btn-close" aria-label="Close"><span class="material-symbols-outlined ms">close</span></button>
+                    </div>
+                    <div class="toast toast-danger" style="max-width: none">
+                        <span class="material-symbols-outlined toast-icon">error</span>
+                        <div class="toast-body"><span class="toast-title">Head clog</span>Clean the playback head and retry.</div>
+                        <button class="btn-close" aria-label="Close"><span class="material-symbols-outlined ms">close</span></button>
+                    </div>
+                    <div class="card" style="display: flex; justify-content: space-around; align-items: center">
+                        <div class="spinner spinner-lg"></div>
+                        <div class="spinner spinner-lg spinner-accent"></div>
+                        <div class="spinner spinner-bars spinner-lg spinner-accent"><span></span><span></span><span></span><span></span></div>
+                        <div class="spinner spinner-orbit spinner-lg"></div>
+                        <div class="spinner spinner-deck spinner-lg"><span></span><span></span></div>
+                    </div>
+                    <div class="stack-sm">
+                        <div class="meter-row"><span class="meter-name">rewind</span><div class="progress progress-primary is-indeterminate"><div class="progress-fill"></div></div></div>
+                        <div class="meter-row"><span class="meter-name">dub</span><div class="progress progress-warning is-striped" style="--progress-value: 64%"><div class="progress-fill"></div></div></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══ B3 OVERLAYS ═════════════════════════════════════════════ -->
+        <section class="scene" id="overlays">
+            <div class="scene-head">
+                <h2 class="scene-title">Overlays</h2>
+                <span class="track">Side B · <b>Track 03</b></span>
+            </div>
+            <div class="cols cols-2" style="gap: var(--space-6)">
+                <div class="stage placeholder-glow" style="padding: var(--space-6)">
+                    <div class="dropdown" style="margin-bottom: var(--space-6)">
+                        <button class="btn dropdown-toggle">
+                            Playlist
+                            <span class="material-symbols-outlined dropdown-chevron is-open">expand_more</span>
+                        </button>
+                        <ul class="dropdown-menu" style="display: block">
+                            <li><span class="dropdown-header">Side A</span></li>
+                            <li><a href="#" class="dropdown-item">Rewind</a></li>
+                            <li><a href="#" class="dropdown-item is-active">Play</a></li>
+                            <li><a href="#" class="dropdown-item">Fast-forward</a></li>
+                            <hr class="dropdown-divider" />
+                            <li><a href="#" class="dropdown-item is-disabled">Record</a></li>
+                        </ul>
+                    </div>
+                    <div class="row g-4">
+                        <div class="col-6"><div class="card"><span class="placeholder placeholder-lg" style="width:50%;display:block;margin-bottom:12px"></span><span class="placeholder" style="width:100%;display:block;margin-bottom:8px"></span><span class="placeholder" style="width:75%;display:block"></span></div></div>
+                        <div class="col-6"><div class="card"><span class="placeholder placeholder-lg" style="width:42%;display:block;margin-bottom:12px"></span><span class="placeholder" style="width:92%;display:block;margin-bottom:8px"></span><span class="placeholder" style="width:67%;display:block"></span></div></div>
+                        <div class="col-6"><div class="card"><span class="placeholder placeholder-lg" style="width:58%;display:block;margin-bottom:12px"></span><span class="placeholder" style="width:83%;display:block;margin-bottom:8px"></span><span class="placeholder" style="width:50%;display:block"></span></div></div>
+                        <div class="col-6"><div class="card"><span class="placeholder placeholder-lg" style="width:33%;display:block;margin-bottom:12px"></span><span class="placeholder" style="width:100%;display:block;margin-bottom:8px"></span><span class="placeholder" style="width:58%;display:block"></span></div></div>
+                    </div>
+                </div>
+                <div class="stage">
+                    <div class="modal-backdrop">
+                        <div class="modal">
+                            <div class="modal-header">
+                                <span class="modal-title">Record over Side B?</span>
+                                <button class="modal-close" aria-label="Close"><span class="material-symbols-outlined">close</span></button>
+                            </div>
+                            <div class="modal-body">
+                                <p style="margin-bottom: var(--space-4)">
+                                    <strong>Summer '87</strong> will be erased and replaced with the new mix.
+                                </p>
+                                <div class="alert alert-warning">
+                                    <span class="material-symbols-outlined alert-icon">warning</span>
+                                    <div>Snap the write-protect tab to keep it.</div>
+                                </div>
+                            </div>
+                            <div class="modal-footer">
+                                <button class="btn btn-static">Cancel</button>
+                                <button class="btn btn-primary">Record</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══ LIGHTS OFF ══════════════════════════════════════════════ -->
+        <section class="scene split" id="themes">
+            <div data-theme="light">
+                <span class="track">data-theme="light"</span>
+                <h2 class="scene-title" style="margin: var(--space-3) 0 var(--space-5)">Lights on</h2>
+                <div class="card is-raised">
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:var(--space-4)">
+                        <span class="track">Now playing</span><span class="label label-accent">Side A</span>
+                    </div>
+                    <h4 style="margin-bottom: var(--space-4)">Night Drive</h4>
+                    <div class="progress progress-primary" style="--progress-value: 38%; margin-bottom: var(--space-5)"><div class="progress-fill"></div></div>
+                    <div class="flex-row"><button class="btn btn-primary">Play</button><button class="btn">Skip</button></div>
+                </div>
+            </div>
+            <div data-theme="dark">
+                <span class="track">data-theme="dark"</span>
+                <h2 class="scene-title" style="margin: var(--space-3) 0 var(--space-5)">Lights off</h2>
+                <div class="card is-raised">
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:var(--space-4)">
+                        <span class="track">Now playing</span><span class="label label-accent">Side A</span>
+                    </div>
+                    <h4 style="margin-bottom: var(--space-4)">Night Drive</h4>
+                    <div class="progress progress-primary" style="--progress-value: 38%; margin-bottom: var(--space-5)"><div class="progress-fill"></div></div>
+                    <div class="flex-row"><button class="btn btn-primary">Play</button><button class="btn">Skip</button></div>
+                </div>
+            </div>
+        </section>
+
+        <script type="module" src="./js/cassettecss.js"></script>
+        <script>
+            document.querySelectorAll(".js-range").forEach((r) => {
+                const sync = () => r.style.setProperty("--range-fill", ((r.value - r.min) / (r.max - r.min)) * 100 + "%");
+                r.addEventListener("input", sync);
+                sync();
+            });
+        </script>
+    </body>
+</html>

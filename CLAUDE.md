@@ -98,3 +98,9 @@ Key tokens:
 ## Kitchen sink
 
 `src/index.html` — single-page demo of every component. Add new components here when building them. The custom select uses `data-fw-component="custom-select"` on a native `<select>` element for progressive enhancement.
+
+## Docs and README visuals
+
+- `README.md` is the showcase; install/usage/API live in `docs/` (`getting-started.md`, `components.md`, `javascript.md`, `theming.md`). Update `docs/` when components or the plugin API change.
+- `src/showcase.html` holds poster-style `.scene` sections built only from framework classes. The README images in `docs/assets/` are 2× element screenshots of each scene, in light and dark (`<id>-light.png` / `<id>-dark.png`; `themes.png` is a single image). The README swaps them with `<picture>` + `prefers-color-scheme`, which is fine here because it only follows GitHub's theme, not the framework's.
+- `docs/assets/cassette.svg` is the animated header (SMIL, so it animates inside GitHub's `<img>`).

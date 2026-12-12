@@ -1,142 +1,115 @@
 <div align="center">
-  <img src="src/logos/cassettecss-mark.svg" width="96" height="96" alt="CassetteCSS" />
-  <h1>cassette<strong>css</strong></h1>
-  <p>A brutalist UI framework with a hi-fi aesthetic.<br/>Warm paper tones, hard edges, and orange accent.</p>
 
-  <img src="https://img.shields.io/badge/version-1.0-ff4a17?style=flat-square" alt="v1.0" />
-  <img src="https://img.shields.io/badge/license-MIT-0c0c0b?style=flat-square" alt="MIT" />
-  <img src="https://img.shields.io/badge/built%20with-Vite%20%2B%20Sass-646cff?style=flat-square" alt="Vite + Sass" />
+<img src="docs/assets/cassette.svg" width="340" alt="A brutalist cassette tape with spinning reels" />
+
+<h1>cassette<strong>css</strong></h1>
+
+**Warm paper. Hard edges. One orange.**<br />
+A brutalist UI kit that looks like it was printed on a tape J-card.
+
+<img src="https://img.shields.io/badge/version-1.0-ff4a17?style=flat-square" alt="v1.0" />
+<img src="https://img.shields.io/badge/css-7.6_kB_gzip-0c0c0b?style=flat-square" alt="7.6 kB gzipped CSS" />
+<img src="https://img.shields.io/badge/dependencies-0-0c0c0b?style=flat-square" alt="Zero dependencies" />
+<img src="https://img.shields.io/badge/border--radius-0px-0c0c0b?style=flat-square" alt="0px border-radius" />
+<img src="https://img.shields.io/badge/license-MIT-0c0c0b?style=flat-square" alt="MIT" />
+
+**[Get started](docs/getting-started.md)** · [Components](docs/components.md) · [JavaScript](docs/javascript.md) · [Theming](docs/theming.md)
+
+</div>
+
+<br />
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/hero-dark.png" />
+  <img src="docs/assets/hero-light.png" alt="CassetteCSS hero: a huge cassettecss wordmark beside a raised card with spinning tape reels, progress meters and a Deploying button" />
+</picture>
+
+## Side A
+
+### Track 01: Buttons & labels
+
+Hard 4px shadows that lift on hover. Hazard stripes when it matters. Labels with nothing rounded about them.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/buttons-dark.png" />
+  <img src="docs/assets/buttons-light.png" alt="Button variants, hazard-striped buttons, status labels and pagination" />
+</picture>
+
+### Track 02: Forms
+
+Native inputs styled with no classes, square checkboxes and radios, colour-coded range sliders, and a keyboard-friendly custom select that progressively enhances a real `<select>`.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/forms-dark.png" />
+  <img src="docs/assets/forms-light.png" alt="Text inputs, an open custom select, checkboxes, radios and range sliders" />
+</picture>
+
+## Side B
+
+### Track 01: Data
+
+Tables with an always-dark header, inline progress meters, status labels, tabs and breadcrumbs.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/data-dark.png" />
+  <img src="docs/assets/data-light.png" alt="A services status table with labels and uptime bars, under tabs and a breadcrumb" />
+</picture>
+
+### Track 02: Feedback
+
+Alerts, toasts, striped and indeterminate progress bars, and spinners built from the logo reel, turning in hard mechanical steps.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/feedback-dark.png" />
+  <img src="docs/assets/feedback-light.png" alt="Alerts in four colours, two toasts, five spinner styles and animated progress bars" />
+</picture>
+
+### Track 03: Overlays
+
+Dropdowns and modals that close on Escape and outside clicks, with skeleton placeholders for everything still loading.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/overlays-dark.png" />
+  <img src="docs/assets/overlays-light.png" alt="An open dropdown menu over skeleton cards, and a confirmation modal over a dimmed backdrop" />
+</picture>
+
+## Lights off
+
+One attribute flips every token. Put it on `<html>`, or on any element to theme just that part of the page.
+
+```html
+<html data-theme="dark">
+```
+
+<img src="docs/assets/themes.png" alt="The same now-playing card rendered in the light theme and the dark theme side by side" />
+
+## Liner notes
+
+| Spec | Notes |
+|---|---|
+| **0px border-radius** | Not one rounded corner, anywhere. |
+| **Hard shadows** | `4px 4px 0` offsets. No blur, ever. |
+| **Mono-first** | JetBrains Mono for UI chrome, Space Grotesk for display. |
+| **One accent** | `#ff4a17`, plus four status colours that all come from one Sass map. |
+| **Tokens all the way down** | Every colour, size and timing is a CSS custom property you can override. |
+| **Tiny, zero dependencies** | ~7.6 kB of gzipped CSS, ~3 kB of optional JS. |
+
+### Track list
+
+**18 components:** accordion · alerts · breadcrumb · buttons · cards · close button · dropdown · hazard stripe · labels · list group · modal · pagination · placeholder · progress · spinner · table · tabs · toast.
+Plus forms, a 12-column grid, containers and typography.
+
+**6 JS plugins**, all sharing one API: Accordion · Dropdown · Modal · Tabs · Toast · CustomSelect.
+
+<div align="center">
+
+### ▶ [Press play: read the docs](docs/README.md)
+
 </div>
 
 ---
 
-## Installation
-
-### CDN (recommended)
-
-```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/thomaspcole/cassettecss@latest/dist/cassettecss.css" />
-<script type="module" src="https://cdn.jsdelivr.net/gh/thomaspcole/cassettecss@latest/dist/cassettecss.es.js"></script>
-```
-
-### Download
-
-Grab the compiled files from the [latest release](https://github.com/thomaspcole/cassettecss/releases/latest).
-
----
-
-## What is this?
-
-Saw [Disk Cutter](https://antimatter-studios.github.io/diskcutter/) on Reddit and immediately wanted it as a CSS theme. CassetteCSS is the result — a component library built around that aesthetic: cassette-tape warmth, brutalist structure, and a strictly mechanical type stack.
-
-## Features
-
-- **Warm palette** — bone, paper, and ink tokens with a single orange accent
-- **Hard shadows** — offset box-shadows, no blurs, no border-radius
-- **Mono-first** — JetBrains Mono for UI chrome, Space Grotesk for display
-- **Dark mode** — manual toggle, opt-in only (no OS preference override)
-- **JS plugins** — Accordion, Dropdown, Modal, Tabs, Toast, and CustomSelect with a consistent API
-- **SCSS architecture** — tokens, reset, layout, grid, and components as separate partials
-
-## Components
-
-| Component | Class | Plugin |
-|---|---|---|
-| Buttons | `.btn` `.btn-primary` `.btn-static` | — |
-| Cards | `.card` `.card-flush` | — |
-| Alerts | `.alert` `.alert-error` | — |
-| Labels | `.label` `.label-accent` | — |
-| Accordion | `.accordion` `.accordion-flush` | `Accordion` |
-| Dropdown | `.dropdown` `.dropdown-split` | `Dropdown` |
-| Modal | `.modal` `.modal-sm` `.modal-lg` | `Modal` |
-| Custom Select | `select[data-fw-component="custom-select"]` | `CustomSelect` |
-| Tabs | `.tabs` `.tab-item` `.tab-panel` | `Tabs` |
-| Toast | `.toast` `.toast-container` | `Toast` |
-| Table | `.table` `.table-wrap` | — |
-| Progress | `.progress` `.is-striped` `.is-indeterminate` | — |
-| Spinner | `.spinner` `.spinner-bars` `.spinner-orbit` `.spinner-deck` | — |
-| Placeholder | `.placeholder` `.placeholder-glow` `.placeholder-wave` | — |
-| Breadcrumb | `.breadcrumb` `.breadcrumb-item` | — |
-| Pagination | `.pagination` `.page-item` `.page-link` | — |
-| List group | `.list-group` `.list-group-item` | — |
-| Close button | `.btn-close` | — |
-| Hazard | `.is-hazard` | — |
-
-## Usage
-
-```html
-<!-- Link the compiled CSS -->
-<link rel="stylesheet" href="dist/cassettecss.css" />
-
-<!-- Or import in JS -->
-<script type="module" src="dist/cassettecss.es.js"></script>
-```
-
-```html
-<!-- Button -->
-<button class="btn btn-primary">Deploy</button>
-
-<!-- Custom Select -->
-<select data-fw-component="custom-select" name="env">
-  <option value="prod">Production</option>
-  <option value="staging">Staging</option>
-</select>
-
-<!-- Accordion -->
-<div data-fw-component="accordion" class="accordion-item">
-  <h3 class="accordion-header">
-    <button class="accordion-btn">Section title
-      <span class="accordion-chevron material-symbols-outlined">expand_more</span>
-    </button>
-  </h3>
-  <div class="accordion-body">Content goes here.</div>
-</div>
-```
-
-## JS API
-
-Every plugin auto-initialises on page load and shares the same static API:
-
-```js
-// Pick up new markup (safe to call again; existing instances are reused)
-CassetteCSS.Modal.init()
-
-// Get an instance, then tear it down (removes all listeners)
-const modal = CassetteCSS.Modal.getInstance(el)
-modal.destroy()
-```
-
-| Plugin | Methods | Events (bubble, prefixed `fw:`) |
-|---|---|---|
-| `Accordion` | `open()` `close()` `toggle()` | `accordion:open` `accordion:close` |
-| `Dropdown` | `show()` `hide()` | `dropdown:show` `dropdown:hide` |
-| `Modal` | `show()` `hide()` | `modal:show` `modal:hide` |
-| `Tabs` | `show('#panel-id')` | `tabs:show` |
-| `Toast` | `show()` `hide()` | `toast:show` `toast:hide` |
-| `CustomSelect` | `open()` `close()` `getValue()` `setValue(v)` | `select:open` `select:close` `select:change` |
-
-```js
-document.addEventListener('fw:select:change', e => {
-  console.log(e.detail.value, e.detail.text)
-})
-```
-
-## Development
-
-```bash
-nix develop      # optional: Node 24 dev shell from flake.nix
-npm install
-npm run dev      # kitchen sink dev server
-npm run build    # compile to dist/
-```
-
-## Stack
-
-- [Vite](https://vitejs.dev/) — build tooling
-- [Sass](https://sass-lang.com/) — SCSS compilation
-- Inspiration: [Disk Cutter](https://antimatter-studios.github.io/diskcutter/) by Antimatter Studios
-
----
+Saw [Disk Cutter](https://antimatter-studios.github.io/diskcutter/) on Reddit and immediately wanted it as a CSS theme. CassetteCSS is the result. Built with [Vite](https://vite.dev/) and [Sass](https://sass-lang.com/), released under the MIT licence.
 
 <div align="center">
   <sub>Built with <a href="https://claude.ai/code">Claude Code</a> · Sonnet 4.6</sub>
