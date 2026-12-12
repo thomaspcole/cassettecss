@@ -28,15 +28,16 @@ Every colour, size and timing is a CSS custom property on `:root`. To restyle, o
 | `--accent` | `#ff4a17` | — | The orange. Primary actions, links |
 | `--on-accent` | `#ffffff` | — | Text on filled colour |
 | `--surface-inverse` / `--text-inverse` | `#0c0c0b` / `#ffffff` | `#130d09` / `#f2e8d8` | Always-dark surfaces (table header, open accordion) |
+| `--backdrop` | `rgb(12 12 11 / .65)` | `rgb(10 6 3 / .72)` | Modal overlay |
 
 ### Status
 
 | Token | Light | Dark | Variant names |
 |---|---|---|---|
-| `--accent` | `#ff4a17` | — | `primary` (`accent` on labels and spinners) |
+| `--accent` | `#ff4a17` | — | `primary` (alias `accent` on labels and spinners) |
 | `--ok` | `#4b8a3a` | `#6cbf4b` | `success` |
 | `--warn` | `#b88a1a` | `#d9a92a` | `warning` |
-| `--hazard` | `#e5151b` | `#ff4d4d` | `danger` (`error` on alerts) |
+| `--hazard` | `#e5151b` | `#ff4d4d` | `danger` (alias `error` on alerts) |
 | `--accent-2` | `#1f6feb` | `#5aa8ff` | `info` |
 | `--warn-bg` | `#fff5d6` | `#3a2a12` | `<mark>` highlight |
 

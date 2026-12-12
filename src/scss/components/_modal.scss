@@ -1,12 +1,15 @@
 .modal-backdrop {
     position: fixed;
     inset: 0;
-    background: rgba(12, 12, 11, 0.65);
+    background: var(--backdrop);
     z-index: 200;
     display: flex;
     align-items: center;
     justify-content: center;
     padding: var(--space-5);
+
+    // Driven by the Modal plugin: hidden until show()
+    &[data-fw-component="modal"] { display: none; }
 }
 
 .modal {

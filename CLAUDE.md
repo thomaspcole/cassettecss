@@ -28,12 +28,8 @@ src/scss/
   _typography.scss
   _layout.scss         # containers generated from $breakpoints
   _grid.scss           # responsive 12-col grid via @for/@each loops
-  _mixins.scss         # flush-grid() mixin shared by features + download
   _forms.scss          # inputs, custom-select, checkbox, radio, range
   _navbar.scss
-  _hero.scss
-  _features.scss
-  _download.scss
   _footer.scss
   _utilities.scss
   components/
@@ -85,7 +81,8 @@ Key tokens:
 - **`@each` maps** for variants — derive from `$status-colors` in `_variables.scss` (via `map.remove`/`map.merge`) rather than declaring a new colour map
 - **`@for` loops** for grid column classes
 - **Sass modules only** — `@use 'sass:map'` / `'sass:list'` for `map.get()`, `list.nth()` etc.; global functions are deprecated
-- Component partials use `@use '../mixins' as *` when they need shared mixins
+- Component partials `@use '../variables' as *` for the shared Sass maps
+- **Plugin overlays hide themselves in CSS** — `[data-fw-component="dropdown"] .dropdown-menu`, `.modal-backdrop[data-fw-component]` and `.toast[data-fw-component]` default to `display: none`; the plugins toggle inline `display`. Static demos (no `data-fw-component`) stay visible.
 - **Don't CSS-transform a masked element** — the reel spinner rotates *inside* its SVG mask (SMIL, see `reel()` in `_spinner.scss`); rotating the masked element itself flashed an unmasked frame in real (GPU-composited) browsers
 
 ## Dark mode

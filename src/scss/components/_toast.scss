@@ -31,6 +31,9 @@
     color: var(--mute);
     line-height: var(--leading-loose);
 
+    // Driven by the Toast plugin: hidden until show()
+    &[data-fw-component="toast"] { display: none; }
+
     &-icon {
         font-size: var(--text-xl);
         color: var(--toast-color);

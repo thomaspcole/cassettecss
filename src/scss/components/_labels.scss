@@ -1,8 +1,8 @@
 @use 'sass:map';
 @use '../variables' as *;
 
-// Labels call "primary" "accent"
-$label-variants: map.merge(("accent": var(--accent)), map.remove($status-colors, "primary"));
+// Standard status names, plus "accent" (the original name for primary)
+$label-variants: map.merge($status-colors, ("accent": var(--accent)));
 
 .label {
     display: inline-block;
@@ -30,22 +30,4 @@ $label-variants: map.merge(("accent": var(--accent)), map.remove($status-colors,
     letter-spacing: var(--tracking-wider);
     display: block;
     margin-bottom: var(--space-2);
-}
-
-.warning-banner {
-    display: flex;
-    align-items: center;
-    gap: var(--space-3);
-    background: transparent;
-    border: var(--line) solid var(--warn);
-    padding: var(--space-4) var(--space-5);
-    color: var(--mute);
-    font-size: var(--text-sm);
-    line-height: var(--leading-loose);
-
-    .icon {
-        font-size: var(--text-2xl);
-        flex-shrink: 0;
-        color: var(--warn);
-    }
 }

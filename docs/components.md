@@ -7,7 +7,7 @@ Every snippet here is lifted from the kitchen sink (`src/index.html`). Run `npm 
 **Contents:**
 [Layout](#layout) · [Typography](#typography) · [Buttons](#buttons) · [Labels](#labels) · [Cards](#cards) · [Alerts](#alerts) · [Hazard stripe](#hazard-stripe) · [Forms](#forms) · [Progress](#progress) · [Table](#table) · [Breadcrumb](#breadcrumb) · [Pagination](#pagination) · [Tabs](#tabs) · [Accordion](#accordion) · [Dropdown](#dropdown) · [Modal](#modal) · [Toast](#toast) · [Spinner](#spinner) · [List group](#list-group) · [Close button](#close-button) · [Placeholder](#placeholder)
 
-Colour variants follow one scheme everywhere: **primary**, **success**, **warning**, **danger**, **info**. Alerts call danger `error`; labels and spinners call primary `accent`.
+Colour variants follow one scheme everywhere: **primary**, **success**, **warning**, **danger**, **info**. The older names `.alert-error`, `.label-accent` and `.spinner-accent` still work as aliases.
 
 ---
 
@@ -73,7 +73,7 @@ Hard 4px shadow that lifts on hover. Works on `<button>` and `<a>`.
 
 ```html
 <span class="label">Idle</span>
-<span class="label label-accent">New</span>
+<span class="label label-primary">New</span>
 <span class="label label-success">Healthy</span>
 <span class="label label-warning">Degraded</span>
 <span class="label label-danger">Down</span>
@@ -109,7 +109,7 @@ Hard 4px shadow that lifts on hover. Works on `<button>` and `<a>`.
 </div>
 ```
 
-Variants: `.alert-default` `.alert-primary` `.alert-success` `.alert-warning` `.alert-error` `.alert-info`. Add `.is-raised` for a shadow or `.is-hazard` for the stripe. `<strong>` and `.alert-icon` take the alert's colour.
+Variants: `.alert-default` `.alert-primary` `.alert-success` `.alert-warning` `.alert-danger` `.alert-info` (`.alert-error` is an alias for danger). Add `.is-raised` for a shadow or `.is-hazard` for the stripe. `<strong>` and `.alert-icon` take the alert's colour.
 
 ## Hazard stripe
 
@@ -242,14 +242,14 @@ The header is always dark (`--surface-inverse`). `.table-wrap` adds the border a
 
 ## Dropdown
 
-*Needs JS.* The menu must start hidden with `style="display: none"`.
+*Needs JS.* The menu starts closed.
 
 ```html
 <div class="dropdown" data-fw-component="dropdown">
   <button class="btn dropdown-toggle">
     Options <span class="material-symbols-outlined dropdown-chevron">expand_more</span>
   </button>
-  <ul class="dropdown-menu" style="display: none">
+  <ul class="dropdown-menu">
     <li><span class="dropdown-header">Section</span></li>
     <li><a href="#" class="dropdown-item">Edit</a></li>
     <li><a href="#" class="dropdown-item is-active">Active</a></li>
@@ -267,12 +267,12 @@ The header is always dark (`--surface-inverse`). `.table-wrap` adds the border a
 
 ## Modal
 
-*Needs JS.* The backdrop must start hidden with `style="display: none"`.
+*Needs JS.* The modal starts hidden until something opens it.
 
 ```html
 <button class="btn btn-primary" data-fw-toggle="modal" data-fw-target="#confirm">Deploy</button>
 
-<div class="modal-backdrop" id="confirm" data-fw-component="modal" style="display: none">
+<div class="modal-backdrop" id="confirm" data-fw-component="modal">
   <div class="modal">
     <div class="modal-header">
       <span class="modal-title">Confirm deployment</span>
@@ -293,13 +293,13 @@ Sizes: `.modal-sm` (360px), default (520px), `.modal-lg` (720px).
 
 ## Toast
 
-*Needs JS.* Toasts sit inside a fixed `.toast-container` and start hidden with `style="display: none"`.
+*Needs JS.* Toasts sit inside a fixed `.toast-container` and stay hidden until shown.
 
 ```html
 <button class="btn" data-fw-toggle="toast" data-fw-target="#saved">Save</button>
 
 <div class="toast-container toast-top-right">
-  <div class="toast toast-success" id="saved" data-fw-component="toast" data-fw-duration="4000" style="display: none">
+  <div class="toast toast-success" id="saved" data-fw-component="toast" data-fw-duration="4000">
     <span class="material-symbols-outlined toast-icon">check_circle</span>
     <div class="toast-body"><span class="toast-title">Saved</span>Your mix is safe.</div>
     <button class="btn-close" data-fw-dismiss="toast" aria-label="Close">×</button>
@@ -320,7 +320,7 @@ The CassetteCSS reel, turning in hard mechanical steps.
 <div class="spinner spinner-deck"><span></span><span></span></div>   <!-- reel-to-reel -->
 ```
 
-Sizes: `.spinner-sm` (16px), default (24px), `.spinner-lg` (40px), or set `--spinner-size` to anything. Colours: `.spinner-accent` `.spinner-success` `.spinner-warning` `.spinner-danger` `.spinner-info` `.spinner-invert`.
+Sizes: `.spinner-sm` (16px), default (24px), `.spinner-lg` (40px), or set `--spinner-size` to anything. Colours: `.spinner-primary` `.spinner-success` `.spinner-warning` `.spinner-danger` `.spinner-info` `.spinner-invert` (`.spinner-accent` is an alias for primary).
 
 ## List group
 

@@ -26,10 +26,11 @@
     @return url("data:image/svg+xml,#{$svg}");
 }
 
-// Spinners call "primary" "accent", plus an inverse for dark surfaces
+// Standard status names, plus "accent" (the original name for primary)
+// and an inverse for dark surfaces
 $spinner-variants: map.merge(
-    map.merge(("accent": var(--accent)), map.remove($status-colors, "primary")),
-    ("invert": var(--text-inverse))
+    $status-colors,
+    ("accent": var(--accent), "invert": var(--text-inverse))
 );
 
 .spinner {

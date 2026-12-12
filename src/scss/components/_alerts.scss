@@ -1,10 +1,11 @@
 @use 'sass:map';
 @use '../variables' as *;
 
-// Alerts call "danger" "error"
+// Standard status names, plus "default" and "error" (the original name
+// for danger, kept as an alias)
 $alert-variants: map.merge(
     ("default": var(--ink)),
-    map.merge(map.remove($status-colors, "danger"), ("error": var(--hazard)))
+    map.merge($status-colors, ("error": var(--hazard)))
 );
 
 .alert {

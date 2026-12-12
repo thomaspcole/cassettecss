@@ -75,7 +75,7 @@ The examples in these docs use [Material Symbols](https://fonts.google.com/icons
   </head>
   <body>
     <main class="container section">
-      <span class="label label-accent">Now playing</span>
+      <span class="label label-primary">Now playing</span>
       <h1>Hello, tape.</h1>
       <p class="lead">Warm paper. Hard edges. One orange.</p>
       <div class="flex-row">
